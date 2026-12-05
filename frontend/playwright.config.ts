@@ -1,0 +1,2 @@
+import {defineConfig} from '@playwright/test';
+export default defineConfig({testDir:'./e2e',fullyParallel:false,workers:1,reporter:'list',use:{viewport:{width:1440,height:1000},reducedMotion:'reduce',baseURL:'http://127.0.0.1:5173',headless:true,launchOptions:{executablePath:'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'}},webServer:{command:'npm run dev',url:'http://127.0.0.1:5173',reuseExistingServer:true,timeout:60000}});

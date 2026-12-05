@@ -1,0 +1,52 @@
+# Compilation
+target/
+*.class
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Maven
+dependency-reduced-pom.xml
+
+# Environnement
+.env
+.env.*
+*.env
+
+# Reports and local private configuration
+rapport/
+.codex/
+.agents/
+.aws/
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+secrets.json
+
+# Frontend generated files
+node_modules/
+dist/
+artifacts/
+test-results/
+playwright-report/
+*.tsbuildinfo
+
+# Logs
+*.log
+
+# Project-local tooling
+.tools/

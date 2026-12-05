@@ -1,0 +1,12 @@
+import { addDays, differenceInCalendarDays, format, parseISO, isValid } from 'date-fns';
+import type {Reservation, Room} from '../types';
+export const today = () => format(new Date(),'yyyy-MM-dd');
+export const dateAfter = (date:string,days:number) => format(addDays(parseISO(date),days),'yyyy-MM-dd');
+export const displayDate = (date:string) => date && isValid(parseISO(date)) ? format(parseISO(date),'dd/MM/yyyy') : '—';
+export const money = (amount:number) => new Intl.NumberFormat('fr-TN',{style:'currency',currency:'TND',currencyDisplay:'code',minimumFractionDigits:0,maximumFractionDigits:3}).format(amount);
+export const nights = (start:string,end:string) => differenceInCalendarDays(parseISO(end),parseISO(start));
+export const active = (r:Reservation) => ['PENDING','CONFIRMED','CHECKED_IN'].includes(r.status);
+export const overlaps = (a:string,b:string,c:string,d:string) => a < d && c < b;
+export const roomBookings = (id:number,reservations:Reservation[],start:string,end:string) => reservations.filter(r=>active(r)&&r.rooms.some(x=>x.roomId===id)&&overlaps(start,end,r.checkInDate,r.checkOutDate));
+export const available = (rooms:Room[],reservations:Reservation[],start:string,end:string) => rooms.filter(r=>r.enabled&&r.housekeepingStatus!=='MAINTENANCE'&&!roomBookings(r.id,reservations,start,end).length);
+export const labels:Record<string,string> = {PENDING:'En attente',CONFIRMED:'Confirmée',CHECKED_IN:'En séjour',CHECKED_OUT:'Terminée',CANCELLED:'Annulée',CLEAN:'Prête',DIRTY:'À nettoyer',MAINTENANCE:'Maintenance'};
